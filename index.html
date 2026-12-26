@@ -3,26 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bankapalli Yashwanth</title>
-<meta name="description" content="Computer science student in Andhra Pradesh, India, building AI and backend systems. Case studies on document retrieval, attrition prediction and educational software, with working examples.">
+<title>Bankapalli Yashwanth | AI &amp; Backend Engineer</title>
+<meta name="description" content="Computer science student in Andhra Pradesh, India, building AI and backend systems. See how my document search, attention tracking and prediction projects work.">
 <meta name="theme-color" content="#0b4a47">
 <link rel="canonical" href="https://yashwanth-by-portfolio.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yashwanth-by-portfolio.vercel.app/">
-<meta property="og:title" content="Bankapalli Yashwanth builds AI and backend systems">
-<meta property="og:description" content="Case studies on document retrieval, attrition prediction and educational software, with working examples.">
+<meta property="og:site_name" content="Bankapalli Yashwanth">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Bankapalli Yashwanth | AI &amp; Backend Engineer">
+<meta property="og:description" content="Computer science student in Andhra Pradesh, India, building AI and backend systems. See how my document search, attention tracking and prediction projects work.">
 <meta property="og:image" content="https://yashwanth-by-portfolio.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bankapalli Yashwanth, beside a chart of five passages changing rank across keyword, meaning, fused and reranked search.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bankapalli Yashwanth | AI &amp; Backend Engineer">
+<meta name="twitter:description" content="Computer science student in Andhra Pradesh, India, building AI and backend systems. See how my document search, attention tracking and prediction projects work.">
+<meta name="twitter:image" content="https://yashwanth-by-portfolio.vercel.app/og.png">
+<meta name="twitter:image:alt" content="Bankapalli Yashwanth, beside a chart of five passages changing rank across keyword, meaning, fused and reranked search.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="script.js"></script>
-<noscript><style>.panel,#ranks,.steps,.stage,.passage,.demo .note{display:none!important}</style></noscript>
+<noscript><style>.panel,.trail,#ranks,.steps,.stage,.passage,.demo .note{display:none!important}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Bankapalli Yashwanth",
+  "url": "https://yashwanth-by-portfolio.vercel.app/",
+  "description": "Computer science student building AI and backend systems.",
+  "email": "mailto:bankapalliyashwanth03@gmail.com",
+  "homeLocation": { "@type": "Place", "name": "Andhra Pradesh, India" },
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Acharya Nagarjuna University College of Engineering & Technology" },
+  "knowsAbout": ["Information retrieval", "Retrieval-augmented generation", "Backend development", "Machine learning"],
+  "sameAs": ["https://github.com/yashwanth15-15", "https://linkedin.com/in/yashwanth-bankapalli-475838263"]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,6 +52,7 @@
   <a class="brand" href="#top">Yashwanth</a>
   <nav aria-label="Main">
     <a href="#projects">Projects</a>
+    <a class="wide" href="#experience">Experience</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -95,9 +118,9 @@
     <h3>What I built</h3>
     <p>I compared logistic regression, a decision tree, a random forest and XGBoost. I put the XGBoost model in a Streamlit dashboard, with SHAP to show which features pushed each prediction up or down.</p>
     <h3>The tradeoff</h3>
-    <p>I oversampled leavers in the training data with SMOTE. Catching more of them usually means flagging more people who would have stayed.</p>
+    <p>I oversampled leavers in the training data with SMOTE. On the test set that found 12 of 39 leavers, up from 10, and wrongly flagged 17 people, up from 8.</p>
     <h3>Its limits</h3>
-    <p>My model still struggled with employees who left. IBM’s dataset is fictional too, so I treat this as a study of evaluation. It should not inform decisions about real people.</p>
+    <p>The final model was 85% accurate. Guessing that everyone stays would have scored 87% on the same people. IBM’s dataset is fictional too, so I treat this as a study of evaluation. It should not inform decisions about real people.</p>
     <p class="links"><a href="https://github.com/yashwanth15-15/Employee-Attrition-XGBoost">Attrition code</a></p>
   </div>
   <div class="panel" id="attrition-demo" role="group" aria-labelledby="attrition-title">
@@ -120,24 +143,31 @@
 <section class="case" id="focusguard">
   <div class="case-head">
     <h2>FocusGuard AI</h2>
-    <p class="lead">A digital attention management tool, developed during my Infosys Springboard internship from August to October 2026.</p>
+    <p class="lead">An attention tracker that counts your time once and trims private details before sending anything. I built it during my Infosys Springboard internship, August to October 2026.</p>
   </div>
-  <svg class="trace" viewBox="0 0 1000 170" role="img" aria-label="One requirement followed from solution design to backend integration to testing, with test findings returning to the requirement.">
-    <path d="M125 62H875" /><path class="back" d="M875 92v44H125V96" /><path class="tip" d="M118 104l7-12 7 12z" />
-    <g><circle cx="125" cy="62" r="30"/><path d="M113 53h24M113 62h24M113 71h14"/></g>
-    <g><circle cx="375" cy="62" r="30"/><path d="M361 50h11v11h-11zM378 63h11v11h-11zM367 61v8h11"/></g>
-    <g class="mine"><circle cx="625" cy="62" r="30"/><path d="M609 62h10M631 62h10M619 54v16h6V54zM631 57h-6M631 67h-6"/></g>
-    <g class="mine"><circle cx="875" cy="62" r="30"/><path d="M862 63l9 9 17-20"/></g>
-  </svg>
-  <ol class="trace-labels">
-    <li><h3>Requirements</h3><p>Define what managing attention should mean before choosing features.</p></li>
-    <li><h3>Solution design</h3><p>Turn each requirement into a part of the system that can be built and tested.</p></li>
-    <li class="mine"><h3>Backend integration</h3><p>Connect the backend pieces so they work as one flow. This was my focus.</p></li>
-    <li class="mine"><h3>Testing</h3><p>Check the connected flow against the requirements. I worked on this too.</p></li>
+  <ol class="flow">
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M15 21h22v16H15zM15 26h22M29 41h20V28h-8M39 41v5M33 46h12"/></svg><h3>Two trackers</h3><p>A browser extension follows sites. A Windows agent follows apps.</p></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M21 17h22v30H21zM26 25h12M26 32h12M26 39h7"/></svg><h3>One event format</h3><p>Both trackers describe activity the same way.</p></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 32l8 9 16-19"/></svg><h3>FastAPI service</h3><p>It checks each event and rejects fields it doesn’t expect.</p></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M19 22c0-7 26-7 26 0v20c0 7-26 7-26 0zM19 22c0 7 26 7 26 0M19 32c0 7 26 7 26 0"/></svg><h3>PostgreSQL</h3><p>Accepted activity is stored against your account.</p></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M18 45h28M22 45V34M32 45V21M42 45V28"/></svg><h3>Score and coaching</h3><p>A React dashboard shows focus trends and suggestions.</p></li>
   </ol>
-  <div class="columns two">
-    <div><h3>The tradeoff</h3><p>A tool that protects attention can become one more interruption. Every prompt has to be worth the focus it costs.</p></div>
-    <div><h3>Its limits</h3><p>This was internship work and I have no public code or demo to link. I describe only the areas I worked on, and I don’t count planned features as finished.</p></div>
+  <div class="trail" id="focus-demo" role="group" aria-labelledby="focus-title">
+    <div>
+      <h3 id="focus-title">What leaves your computer?</h3>
+      <p>Pick an activity to see what FocusGuard sends, and what it drops first.</p>
+      <div class="picks" role="group" aria-label="Activities"></div>
+    </div>
+    <div>
+      <div class="fields"></div>
+      <p id="focus-text" aria-live="polite"></p>
+    </div>
+    <p class="note">Sample activities. The cleaning rules are a JavaScript version of the ones in my project. Timestamps are left out here.</p>
+  </div>
+  <div class="columns">
+    <div><h3>What I built</h3><p>I wrote the extension, the service and the dashboard on my own project branch, along with the shared event format. The code that reads the active window on Windows came from another intern team. I wrote the agent and adapter around it.</p></div>
+    <div><h3>The tradeoff</h3><p>The focus score is a fixed formula, so I can explain every point. The cost is that all time in one category counts the same. A language model helps only with sites my rules can’t classify, and a slow reply is skipped after three seconds.</p></div>
+    <div><h3>Its limits</h3><p>This is an internship prototype for Windows and Chromium browsers. Browser page titles are shortened but not redacted, and it still needs security hardening and wider testing. The code is in a private internship repository, so I can’t link it.</p></div>
   </div>
 </section>
 
@@ -166,6 +196,32 @@
   </div>
 </section>
 
+<section class="case" id="experience">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    <li class="now">
+      <p class="when">Oct 2026 to now</p>
+      <div><h3>SURE Trust</h3><p>Cloud Computing and DevOps Intern</p></div>
+      <p>A six-month programme. I’m learning AWS and cloud fundamentals before the project work begins.</p>
+    </li>
+    <li>
+      <p class="when">Aug to Oct 2026</p>
+      <div><h3>Infosys Springboard</h3><p>Intern, Internship 7.0</p></div>
+      <p>I took <a href="#focusguard">FocusGuard AI</a> from requirements and design through backend integration and testing.</p>
+    </li>
+    <li>
+      <p class="when">May to Aug 2026</p>
+      <div><h3>UptoSkills</h3><ol class="roles"><li>AI/ML Intern</li><li>Project Captain</li><li>Team Lead</li><li>Senior Team Lead</li></ol></div>
+      <p>I built lesson scenes for the <a href="#lms">Hybrid Video LMS</a> and reviewed deliverables. The platform itself was the work of a 60-person team.</p>
+    </li>
+    <li>
+      <p class="when">May to Jun 2025</p>
+      <div><h3>CONNECTEK</h3><p>Java Full Stack Development Intern</p></div>
+      <p>Our team built a hospital data management system. I worked on storing and retrieving data, connecting components and debugging.</p>
+    </li>
+  </ol>
+</section>
+
 <section class="about" id="about">
   <div>
     <h2>About me</h2>
@@ -180,7 +236,7 @@
       <div><dt>BM25, embeddings, rank fusion</dt><dd>Hybrid retrieval in <a href="#projects">GraphMind</a></dd></div>
       <div><dt>XGBoost, SHAP, Streamlit</dt><dd>Model comparison and dashboard for <a href="#attrition">attrition prediction</a></dd></div>
       <div><dt>TypeScript, Revideo, JSON</dt><dd>Reusable lesson scenes in the <a href="#lms">Hybrid Video LMS</a></dd></div>
-      <div><dt>Backend integration, testing</dt><dd><a href="#focusguard">FocusGuard AI</a></dd></div>
+      <div><dt>PostgreSQL, React, browser extensions</dt><dd>Activity tracking in <a href="#focusguard">FocusGuard AI</a></dd></div>
       <div><dt>Code review, team leadership</dt><dd>Senior team lead at UptoSkills on the <a href="#lms">Hybrid Video LMS</a></dd></div>
     </dl>
   </div>

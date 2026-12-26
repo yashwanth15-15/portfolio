@@ -1,7 +1,7 @@
 // Run: node --test tests/logic.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bm25, fuse, searchScenes, scoreModel } from '../logic.js';
+import { bm25, browserEvent, desktopEvent, fuse, searchScenes, scoreModel } from '../logic.js';
 import { question, passages, semantic, reranked } from '../sample.js';
 
 test('sample ranks tell the story the page describes', () => {
@@ -32,4 +32,18 @@ test('model scores', () => {
   const base = { total: 100, leavers: 16 };
   assert.deepEqual(scoreModel({ ...base, caught: 0, falseAlarms: 0 }), { accuracy: 0.84, recall: 0, precision: null });
   assert.deepEqual(scoreModel({ ...base, caught: 12, falseAlarms: 12 }), { accuracy: 0.84, recall: 0.75, precision: 0.5 });
+});
+
+test('FocusGuard events drop private fields and duplicate browser time', () => {
+  assert.equal(desktopEvent({ path: 'C:\\x\\Chrome.exe', title: 'Docs' }), null);
+  assert.deepEqual(desktopEvent({ path: 'C:\\Users\\sam\\Code.exe', title: 'app.py - D:\\work\\client' }), {
+    source: 'system_agent', process: 'Code.exe', title: 'app.py - [redacted]',
+  });
+  for (const secret of ['a.b@example.com', '10.0.0.1', '?id=9', 'token: abc']) {
+    const { title } = desktopEvent({ path: 'mail.exe', title: `Note ${secret}` });
+    assert.equal(title, 'Note [redacted]');
+  }
+  assert.deepEqual(browserEvent({ url: 'https://www.example.com/a/b?q=secret#top', title: 'B' }), {
+    source: 'extension', name: 'example.com', pathname: '/a/b', title: 'B',
+  });
 });

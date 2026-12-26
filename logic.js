@@ -1,4 +1,4 @@
-// Pure functions behind the three demos. Tested in tests/logic.test.mjs.
+// Pure functions behind the four demos. Tested in tests/logic.test.mjs.
 
 const STOP = new Set('a an and at does down if in is it of on or so than that the this to when why with'.split(' '));
 export const words = (text) =>
@@ -59,4 +59,28 @@ export function scoreModel({ total, leavers, caught, falseAlarms }) {
     recall: caught / leavers,
     precision: caught + falseAlarms ? caught / (caught + falseAlarms) : null,
   };
+}
+
+// FocusGuard's event rules, ported from its Python desktop adapter and browser extension.
+const BROWSERS = new Set(['chrome.exe', 'msedge.exe', 'firefox.exe', 'brave.exe', 'opera.exe', 'vivaldi.exe', 'arc.exe']);
+const PRIVATE = [
+  /[A-Za-z]:[/\\].{1,200}/g, // file paths
+  /[\w.-]+@[\w.-]+\.\w+/g, // email addresses
+  /\b(?:\d{1,3}\.){3}\d{1,3}\b/g, // IP addresses
+  /[?#&][\w%=&+.]+/g, // query strings
+  /\b(password|token|secret|key|auth|bearer)\s*[:=]\s*\S+/gi,
+];
+
+// Returns the event to send, or null when a browser window must not be counted twice.
+export function desktopEvent({ path, title }) {
+  const process = path.split(/[/\\]/).pop();
+  if (BROWSERS.has(process.toLowerCase())) return null;
+  const clean = PRIVATE.reduce((text, pattern) => text.replace(pattern, '[redacted]'), title);
+  return { source: 'system_agent', process, title: clean };
+}
+
+// shortcut: skips the extension's token and hash filters, port them if a sample path needs one
+export function browserEvent({ url, title }) {
+  const { hostname, pathname } = new URL(url);
+  return { source: 'extension', name: hostname.replace(/^www\./, ''), pathname, title };
 }

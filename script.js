@@ -1,4 +1,4 @@
-import { bm25, fuse, searchScenes, scoreModel, words } from './logic.js';
+import { bm25, browserEvent, desktopEvent, fuse, searchScenes, scoreModel, words } from './logic.js';
 import { question, passages, semantic, reranked } from './sample.js';
 
 const $ = (s) => document.querySelector(s);
@@ -124,4 +124,50 @@ const percent = (n) => (n === null ? 'None' : Math.round(n * 100) + '%');
   $('#search-back').addEventListener('click', () => { at--; render(); if (!at) $('#search-next').focus(); });
   $('#search-next').addEventListener('click', () => { at = (at + 1) % scenes.length; render(); });
   load();
+}
+
+// FocusGuard: what each tracker sees, and what it sends
+{
+  const activities = [
+    {
+      name: 'Editing code',
+      path: 'C:\\Users\\sam\\apps\\Code.exe', title: 'app.py - D:\\work\\private-client', pid: 4312,
+      text: 'The file name helps explain the activity. The folder and the path to the app do not, so they stay behind.',
+    },
+    {
+      name: 'Reading web docs',
+      url: 'https://developer.mozilla.org/en-US/docs/Web?search=grid', title: 'Web technology | MDN',
+      text: 'The browser extension keeps the site, page and title. It drops the search text.',
+    },
+    {
+      name: 'The same browser, seen by Windows',
+      path: 'C:\\Program Files\\Google\\chrome.exe', title: 'Web technology | MDN', pid: 9120,
+      text: 'The extension already covers this time. The Windows agent sends nothing, so the minutes aren’t counted twice.',
+    },
+    {
+      name: 'Replying to an email',
+      path: 'C:\\Office\\OUTLOOK.EXE', title: 'Re: Interview - asha@example.com', pid: 7788,
+      text: 'The Windows agent replaces email addresses in window titles before it sends them.',
+    },
+  ];
+  const picks = $('.picks');
+  function render(at) {
+    const a = activities[at];
+    const sent = a.url ? browserEvent(a) : desktopEvent(a);
+    const rows = a.url
+      ? [['Address', a.url, sent.name + sent.pathname], ['Page title', a.title, sent.title]]
+      : [['App', a.path, sent?.process], ['Window title', a.title, sent?.title], ['Process ID', a.pid, null]];
+    const out = (v) => (v ? `<b>${v.replace('[redacted]', '<span>[redacted]</span>')}</b>` : '<em>Not sent</em>');
+    $('.fields').innerHTML = '<div class="head"><span>Field</span><span>On your computer</span><span>Sent</span></div>' +
+      rows.map(([field, raw, v]) => `<div><span>${field}</span>${v === raw ? `<span>${raw}</span>` : `<s>${raw}</s>`}${out(v)}</div>`).join('');
+    $('#focus-text').textContent = a.text;
+    [...picks.children].forEach((b, i) => b.setAttribute('aria-pressed', i === at));
+    document.querySelectorAll('.flow li').forEach((li, i) => li.classList.toggle('off', !sent && i > 0));
+  }
+  picks.innerHTML = activities.map(({ name }) => `<button type="button">${name}</button>`).join('');
+  picks.addEventListener('click', (e) => {
+    const i = [...picks.children].indexOf(e.target);
+    if (i >= 0) render(i);
+  });
+  render(0);
 }
